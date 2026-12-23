@@ -4,14 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Luminous Peonies</title>
-<meta name="claude:search" content="A full-screen artwork of glowing pink peonies drawn entirely from small letters on black. The flowers gently sway while the background and caption stay still.">
+<meta name="claude:search" content="A full-screen artwork of glowing pink peonies drawn entirely from small letters on black. The flowers gently sway above a romantic FOR YOU dedication.">
 <style>
 :root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{margin:0;width:100%;height:100%;background:#000;overflow:hidden}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-.scene{position:relative;width:100%;height:100%;overflow:hidden}
-.scene img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.scene{display:flex;flex-direction:column;width:100%;height:100%;overflow:hidden}
+.artwork{position:relative;flex:1;min-height:0;overflow:hidden}
+.artwork img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
 .moving-flowers{animation:flower-sway 8s ease-in-out infinite;transform-origin:center;will-change:transform}
+.dedication{flex:0 0 auto;margin:0;padding:0 0 clamp(16px,2.6vh,28px);color:#ffe2ee;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.05rem,3.8vw,1.5rem);font-style:italic;letter-spacing:.28em;text-align:center;text-shadow:0 0 8px rgba(255,132,188,.9),0 0 22px rgba(255,87,162,.55)}
+.dedication-heart{padding:0 .45em;color:#ffb2d1;font-style:normal}
 @keyframes flower-sway{
 0%,100%{transform:translate3d(-1.5%,0,0) rotate(-.6deg) scale(1)}
 50%{transform:translate3d(1.5%,-1.5%,0) rotate(.6deg) scale(1.025)}
@@ -23,8 +26,11 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 </head>
 <body>
 <main class="scene" aria-label="Luminous Peonies">
+<div class="artwork">
 <img src="peonies-static.png" width="1080" height="1920" alt="" aria-hidden="true">
 <img class="moving-flowers" src="peonies-flowers.png" width="1080" height="1920" alt="Three glowing pink peonies with silk-like threads and leaves, drawn in small letters on black">
+</div>
+<p class="dedication"><span class="dedication-heart" aria-hidden="true">♡</span>FOR YOU<span class="dedication-heart" aria-hidden="true">♡</span></p>
 </main>
 </body>
 </html>
